@@ -1,7 +1,7 @@
 {
-  "name": "torneos_deportivos_win",
+  "name": "torneos_win",
   "version": "0.1.0",
-  "description": "Proyecto de Lenguaje de Programación · cambia este texto por la descripción de tu producto",
+  "description": "Proyecto de Lenguaje de Programación ·Es un página que crea y gestiona torneos para deportes o también para juegos",
   "private": true,
   "type": "module",
   "engines": {
