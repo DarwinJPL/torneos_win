@@ -1,6 +1,6 @@
 # Torneos deportivos Win
 
-> **Alumno:** torneos win, se trata de una pagina que crea y gestiona los partidos en directo y publica los resultados al concluir el juego.
+> **Alumno:** Darwin Pico · **Producto:** Torneos Win, página web que crea y gestiona torneos y partidos en directo y publica los resultados al concluir el juego.
 > Proyecto n.º 45 del catálogo · Sitio de referencia: Challonge · [PRD](docs/PRD.md) · URL publicada: \_\_
 
 Plantilla del proyecto de **Lenguaje de Programación · 2026**.

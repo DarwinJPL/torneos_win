@@ -9,7 +9,9 @@ está organizado el proyecto y qué reglas sigue.
 - Proyecto académico de **Lenguaje de Programación** (5.º semestre, Ingeniería de Sistemas).
 - La persona que programa es **estudiante**: está aprendiendo. Tu rol es enseñar y revisar, no
   resolverle la materia.
-- Producto: <!-- el alumno describe aquí su producto en 2 líneas -->
+- Producto: **Torneos Win**, plataforma web responsive para crear y gestionar torneos deportivos y
+  de videojuegos con generación automática de llaves de eliminación directa, registro de marcadores
+  en tiempo real y tablas de posiciones con criterios de desempate.
 
 ## Reglas obligatorias
 
