@@ -162,4 +162,3 @@ Edición retroactiva de resultados: ¿Qué ocurre si un organizador corrige el m
 Número impar de participantes: Confirmar si los pases libres (byes) se asignan siempre a los mejores sembrados (seed 1, 2, ...) o de forma aleatoria.
 
 Criterios de desempate adicionales: Evaluar si en el futuro se requerirá incluir el enfrentamiento directo (head-to-head) antes de la diferencia de goles.
-```
