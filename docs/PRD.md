@@ -81,29 +81,84 @@ Lo que NO vas a construir.
 ## 8. Modelo de datos
 
 Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
 
 ```mermaid
 erDiagram
-  CLIENTE ||--o{ PEDIDO : hace
-  PEDIDO ||--|{ LINEA_PEDIDO : contiene
-  PRODUCTO ||--o{ LINEA_PEDIDO : aparece_en
-  CLIENTE {
+  TORNEO ||--o{ PARTICIPANTE : inscribe
+  TORNEO ||--o{ PARTIDO : contiene
+  TORNEO ||--o{ POSICION : clasifica
+  PARTICIPANTE ||--o{ PARTIDO : juega_local
+  PARTICIPANTE ||--o{ PARTIDO : juega_visitante
+  PARTICIPANTE ||--o{ PARTIDO : gana
+  PARTICIPANTE ||--|| POSICION : tiene
+  PARTIDO ||--o| PARTIDO : avanza_a
+
+  TORNEO {
     int id PK
     text nombre
-    text telefono
-  }
-  PEDIDO {
-    int id PK
-    int cliente_id FK
+    text disciplina
+    text formato
+    text estado
+    int max_participantes
+    date fecha_inicio
     timestamptz creado_en
   }
-```
+
+  PARTICIPANTE {
+    int id PK
+    int torneo_id FK
+    text nombre
+    int seed
+    text estado
+    timestamptz creado_en
+  }
+
+  PARTIDO {
+    int id PK
+    int torneo_id FK
+    int ronda
+    int orden_llave
+    int local_id FK
+    int visitante_id FK
+    int marcador_local
+    int marcador_visitante
+    int ganador_id FK
+    int siguiente_partido_id FK
+    text estado
+    timestamptz actualizado_en
+  }
+
+  POSICION {
+    int id PK
+    int torneo_id FK
+    int participante_id FK
+    int pj
+    int pg
+    int pe
+    int pp
+    int gf
+    int gc
+    int dg
+    int puntos
+  }
 
 ## 9. Reto técnico distintivo
 
-El que te tocó en el catálogo y cómo piensas resolverlo.
+Generación determinista de llaves de eliminación directa con avance automático y cálculo consistente de desempates.
+
+Para resolverlo:
+
+Árbol de cruces enlazado: Cada partido guarda una referencia recursiva (siguiente_partido_id) y su orden_llave, lo que permite construir y renderizar llaves de cualquier potencia de 2 (4, 8, 16, 32) y asignar byes automáticos si faltan equipos.
+
+Actualización transaccional: Al guardar el marcador de un partido en PostgreSQL, una transacción atómica valida que no haya empate en eliminación directa, actualiza el ganador_id, lo coloca en local_id o visitante_id del siguiente_partido_id y recalcula la fila correspondiente en posiciones.
+
+Desempates ordenados en SQL: Las consultas de tabla ordenan estrictamente por puntos DESC, dg DESC, pg DESC, gf DESC con índices compuestos sobre (torneo_id, puntos, dg) para responder rápido incluso con 10.000 registros.
 
 ## 10. Riesgos y preguntas abiertas
 
--
+Edición retroactiva de resultados: ¿Qué ocurre si un organizador corrige el marcador de una ronda anterior cuando la siguiente ronda ya tiene resultados cargados? Se plantea bloquear la edición o reiniciar automáticamente los cruces descendientes previa confirmación.
+
+Número impar de participantes: Confirmar si los pases libres (byes) se asignan siempre a los mejores sembrados (seed 1, 2, ...) o de forma aleatoria.
+
+Criterios de desempate adicionales: Evaluar si en el futuro se requerirá incluir el enfrentamiento directo (head-to-head) antes de la diferencia de goles.
+```
