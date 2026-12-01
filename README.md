@@ -9,6 +9,19 @@ La guía completa de la actividad está en el repositorio del curso:
 
 ---
 
+## Sprint 1 · Comparación lado a lado (Challonge vs. Torneos Win `clon/`)
+
+Recreación de 3 pantallas clave (`clon/index.html`, `clon/listado.html` y `clon/detalle.html`) con HTML, CSS y JavaScript puro, marca propia y diseño responsivo (375 px y 1280 px). Detalle completo en [docs/ingenieria-inversa.md](docs/ingenieria-inversa.md).
+
+| Aspecto / Vista | Sitio de referencia (Challonge) | Mi versión (Torneos Win `clon/`) |
+| --- | --- | --- |
+| **Inicio / Cabecera (1280 px)** | ![Header Challonge](docs/img/01-header.png) | ![Inicio Torneos Win 1280px](docs/img/11-clon-inicio-1280.png) |
+| **Llave / Detalle (1280 px)** | ![Bracket Challonge](docs/img/05-bracket.png) | ![Detalle Torneos Win 1280px](docs/img/12-clon-detalle-1280.png) |
+| **Vista móvil (375 px)** | Menú denso con múltiples bloques y anuncios | ![Listado móvil 375px](docs/img/13-clon-movil-375.png) |
+| **Lighthouse (Perf / A11y / BP / SEO)** | `40` / `75` / `73` / `75` ([captura](docs/img/10-lighthouse.png)) | **`100` / `100` / `100` / `100`** ([captura](docs/img/14-lighthouse-clon.png)) |
+
+---
+
 ## Arranque en 11 pasos
 
 Antes de empezar necesitas Git, Node.js 24, Docker Desktop, VS Code y GitHub CLI instalados.
