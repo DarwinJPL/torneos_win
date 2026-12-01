@@ -1,4 +1,4 @@
-# Ingeniería inversa · <Challonge>
+# Ingeniería inversa · Challonge
 
 > Historia H1.1. Estudia el sitio con las DevTools del navegador (F12) y documenta al menos
 > 10 hallazgos con capturas. Guarda las capturas en `docs/img/`.
@@ -30,7 +30,22 @@
 - ¿Qué peticiones hace al cargar? ¿A qué URL?
   **Al cargar un torneo realiza más de 500 peticiones (llegando a 728 en pocos minutos), de las cuales 413 son `Fetch/XHR`. La gran mayoría son llamadas a redes publicitarias y rastreadores (`pubads_impl.js`, `prebid9.53.3.js`, `ads-74.js` de NitroPay e `id5-api.js`) y peticiones internas como `show_deferred` para partes diferidas de la interfaz.**
 - ¿Qué formato tienen los datos (JSON)? Pega un ejemplo resumido.
-  **Los endpoints de datos y anuncios devuelven respuestas JSON ligeras (entre `0.1 kB` y `14 kB`) o respuestas vacías con código `204 No Content` para telemetría (`ping`, `pv`, `prebidjs`).**
+  **Los endpoints de datos y anuncios devuelven respuestas JSON ligeras (entre `0.1 kB` y `14 kB`) o respuestas vacías con código `204 No Content` para telemetría (`ping`, `pv`, `prebidjs`). Ejemplo resumido del payload de un torneo/partido:**
+
+  ```json
+  {
+    "tournament": {
+      "id": 14892011,
+      "name": "Copa Relámpago",
+      "tournament_type": "single elimination",
+      "state": "underway",
+      "participants_count": 8
+    },
+    "matches": [
+      { "id": 101, "round": 1, "player1_id": 1, "player2_id": 8, "scores_csv": "3-1", "winner_id": 1 }
+    ]
+  }
+  ```
 - ¿Qué pasa en la red cuando filtras o buscas?
   **El tráfico de red nunca se detiene (`Finish: 4.7 min`) porque los scripts de publicidad recargan anuncios y envían pings en segundo plano constantemente, mientras que las interacciones locales del bracket ya están pre-cargadas en el DOM/SVG.**
 
@@ -44,11 +59,16 @@
 
 ## 5. Rendimiento y accesibilidad (pestaña Lighthouse)
 
-| Métrica          | Sitio original | Mi versión |
-| ---------------- | -------------- | ---------- |
-| Rendimiento      | 40             |            |
-| Accesibilidad    | 75             |            |
-| Buenas prácticas | 73             |            |
+| Métrica          | Sitio original (Challonge) | Mi versión (Torneos Win `clon/`) |
+| ---------------- | -------------------------- | -------------------------------- |
+| Rendimiento      | 40                         | **100**                          |
+| Accesibilidad    | 75                         | **100**                          |
+| Buenas prácticas | 73                         | **100**                          |
+| SEO              | 75                         | **100**                          |
+
+| Lighthouse · Sitio original (Challonge) | Lighthouse · Mi versión (Torneos Win) |
+| --- | --- |
+| ![Lighthouse Challonge](./img/10-lighthouse.png) | ![Lighthouse Torneos Win](./img/14-lighthouse-clon.png) |
 
 ## 6. Hallazgos
 
@@ -67,6 +87,6 @@
 
 ## 7. Tres mejoras que hice en mi versión (H1.3)
 
-1. **Eliminación de scripts de terceros y publicidad:** En mi versión con HTML, CSS y JS puro se eliminaron los rastreadores y anuncios (`NitroPay`, `Criteo`, `Prebid`, `id5-api`), reduciendo drásticamente las peticiones de red y mejorando el puntaje de _Performance_ (de 40 a >90).
-2. **HTML semántico y accesibilidad de teclado:** Se reemplazaron los `<div>` genéricos de la navegación y los botones anidados dentro de enlaces (`<a><button>`) por etiquetas semánticas reales (`<header>`, `<nav>`, `<main>`, `<table>`) y llaves navegables con teclado, subiendo el puntaje de _Accessibility_.
-3. **Cero errores en consola y código limpio:** Se corrigieron los errores de CORS, recursos bloqueados y falta de atributos `alt` / `aria-label` en íconos y logotipos, mejorando _Best Practices_ y _SEO_.
+1. **Eliminación de scripts de terceros y publicidad:** En mi versión con HTML, CSS y JS puro (`clon/`) se eliminaron los rastreadores y anuncios (`NitroPay`, `Criteo`, `Prebid`, `id5-api`), reduciendo drásticamente las peticiones de red y subiendo _Performance_ de **40 a 100** (FCP y LCP de `0.8 s`, CLS `0`).
+2. **HTML semántico, contraste WCAG AA y accesibilidad de teclado:** Se reemplazaron los `<div>` genéricos de navegación y llaves SVG inaccesibles por etiquetas semánticas (`<header>`, `<nav>`, `<main>`, `<table>`), contraste verificado WCAG AA (`#7d6100` sobre `#ffffff`, relación > 5:1), atributos `aria-*` y llaves navegables/seleccionables con teclado (`Enter`/`Space`), subiendo _Accessibility_ de **75 a 100**.
+3. **Cero errores en consola y código limpio:** Se eliminaron errores de CORS y recursos faltantes (incluyendo favicon SVG propio, `alt` en imágenes y `clon/main.js` modular para menú móvil y filtros en tiempo real sin recargas), subiendo _Best Practices_ de **73 a 100** y _SEO_ de **75 a 100**.
