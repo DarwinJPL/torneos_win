@@ -91,7 +91,7 @@ erDiagram
   PARTICIPANTE ||--o{ PARTIDO : juega_visitante
   PARTICIPANTE ||--o{ PARTIDO : gana
   PARTICIPANTE ||--|| POSICION : tiene
-  PARTIDO ||--o| PARTIDO : avanza_a
+  PARTIDO }o--o| PARTIDO : avanza_a
 
   TORNEO {
     int id PK
@@ -141,6 +141,7 @@ erDiagram
     int dg
     int puntos
   }
+```
 
 ## 9. Reto técnico distintivo
 
