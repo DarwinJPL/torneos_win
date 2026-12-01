@@ -1,19 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organiza campeonatos deportivos, genera llaves de eliminación directa y consulta tablas de posiciones en segundos, sin anuncios ni rastreadores.">
+  <title>Torneos Win · Gestión de Torneos Simplificada</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./img/logo.svg" alt="Logo Torneos Win" width="34" height="34" style="object-fit: contain;">
+        TORNEOS <span>WIN</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav">
+        ☰ Menú
+      </button>
+      <nav aria-label="Navegación principal">
+        <ul id="main-nav" class="nav-links">
+          <li><a href="./index.html" aria-current="page">Inicio</a></li>
+          <li><a href="./listado.html">Torneos</a></li>
+          <li><a href="./detalle.html">Detalle y Llave</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Gestión de Torneos Simplificada</h1>
+      <p>Organiza campeonatos deportivos, genera llaves de eliminación directa y consulta tablas de posiciones en segundos, sin anuncios ni rastreadores.</p>
+      <div class="hero-actions">
+        <a href="./listado.html" class="btn btn-primary">Explorar Torneos</a>
+        <a href="./detalle.html" class="btn btn-ghost">Ver Llave Activa</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-title">
+      <div class="toolbar">
+        <h2 id="features-title" class="section-title">¿Por qué Torneos Win?</h2>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <span class="badge">Rendimiento</span>
+          <h3>Carga instantánea</h3>
+          <p class="card-meta">Interfaz ligera sin scripts de terceros ni anuncios invasivos, diseñada para responder al instante desde el teléfono.</p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Accesibilidad</span>
+          <h3>Llaves navegables</h3>
+          <p class="card-meta">Cuadrantes construidos con HTML semántico listos para teclado y lectores de pantalla.</p>
+        </article>
+
+        <article class="card">
+          <span class="badge">Claridad</span>
+          <h3>Desempates transparentes</h3>
+          <p class="card-meta">Tablas de posiciones ordenadas por puntos, diferencia de goles y partidos ganados.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Torneos Win · Proyecto de Gestión de Torneos Deportivos</p>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  </script>
+</body>
 </html>

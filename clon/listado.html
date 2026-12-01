@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Listado de torneos deportivos activos, en inscripción y finalizados en Torneos Win.">
+  <title>Listado de Torneos | Torneos Win</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="./index.html" class="brand">
+      <img src="./img/logo.svg" alt="Logo Torneos Win" width="34" height="34" style="object-fit: contain;">
+      TORNEOS <span>WIN</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav">
+      ☰ Menú
+    </button>
+    <nav aria-label="Navegación principal">
+      <ul id="main-nav" class="nav-links">
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./listado.html" aria-current="page">Torneos</a></li>
+        <li><a href="./detalle.html">Detalle y Llave</a></li>
+      </ul>
+    </nav>
+  </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <h1 class="section-title">Listado de Torneos</h1>
+      <label for="tournament-search" class="sr-only">Buscar torneo</label>
+      <input id="tournament-search" class="search-input" type="search" placeholder="Filtrar por nombre o deporte...">
+    </div>
+
+    <section class="cards-grid" id="tournaments-list" aria-label="Lista de campeonatos">
+      <article class="card" data-search="copa relampago futbol sala caracas">
+        <span class="badge">En curso</span>
+        <h2>Copa Relámpago Fútbol Sala</h2>
+        <p class="card-meta">8 equipos · Eliminación directa · Caracas</p>
+        <div class="card-actions">
+          <a href="./detalle.html" class="btn btn-primary">Ver Llave y Tabla</a>
+        </div>
+      </article>
+
+      <article class="card" data-search="torneo universitario baloncesto 3x3 chuao">
+        <span class="badge">Inscripciones</span>
+        <h2>Torneo Universitario Baloncesto 3x3</h2>
+        <p class="card-meta">16 equipos · Grupos + Llaves · Chuao</p>
+        <div class="card-actions">
+          <a href="./detalle.html" class="btn btn-primary">Ver Llave y Tabla</a>
+        </div>
+      </article>
+
+      <article class="card" data-search="abierto voleibol playa mixto">
+        <span class="badge">Finalizado</span>
+        <h2>Abierto de Voleibol Mixto</h2>
+        <p class="card-meta">12 equipos · Liga todos contra todos</p>
+        <div class="card-actions">
+          <a href="./detalle.html" class="btn btn-primary">Ver Llave y Tabla</a>
+        </div>
+      </article>
+
+      <article class="card" data-search="liga tenis de mesa individual">
+        <span class="badge">En curso</span>
+        <h2>Liga Tenis de Mesa Individual</h2>
+        <p class="card-meta">16 jugadores · Eliminación directa</p>
+        <div class="card-actions">
+          <a href="./detalle.html" class="btn btn-primary">Ver Llave y Tabla</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Torneos Win · Listado interactivo sin recargas externas</p>
+  </footer>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
