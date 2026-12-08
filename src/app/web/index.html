@@ -3,38 +3,125 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mi producto · proyecto de Lenguaje de Programación" />
-    <title>Mi producto</title>
+    <meta
+      name="description"
+      content="Torneos Win · Plataforma para crear y gestionar torneos deportivos y videojuegos"
+    />
+    <title>Torneos Win · Gestión de Torneos</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <h1>Mi producto</h1>
-      <p>Plantilla de ejemplo. Reemplaza esta pantalla por la de tu producto.</p>
+      <div class="container header-inner">
+        <h1>TORNEOS <span>WIN</span></h1>
+        <p class="subtitle">Crea y gestiona torneos, llaves y posiciones sin complicaciones.</p>
+      </div>
     </header>
 
-    <main>
-      <section aria-labelledby="new-task-title">
-        <h2 id="new-task-title">Nueva tarea</h2>
-        <form id="task-form" novalidate>
-          <label for="task-title">Título</label>
-          <div class="row">
-            <input id="task-title" name="title" type="text" maxlength="120" required autocomplete="off" />
-            <button type="submit">Agregar</button>
+    <main class="container">
+      <section class="panel" aria-labelledby="new-tournament-title">
+        <h2 id="new-tournament-title">Nuevo torneo</h2>
+        <form id="tournament-form" class="form-grid" novalidate>
+          <div class="field">
+            <label for="tournament-name">Nombre del torneo</label>
+            <input
+              id="tournament-name"
+              name="name"
+              type="text"
+              maxlength="120"
+              placeholder="Ej.: Copa Relámpago Fútbol Sala"
+              required
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="tournament-discipline">Disciplina</label>
+            <input
+              id="tournament-discipline"
+              name="discipline"
+              type="text"
+              maxlength="60"
+              placeholder="Ej.: Fútbol Sala, Valorant"
+              required
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field">
+            <label for="tournament-format">Formato</label>
+            <select id="tournament-format" name="format">
+              <option value="single_elimination">Eliminación directa</option>
+              <option value="league">Liga</option>
+              <option value="groups_and_knockout">Grupos + Llave</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="tournament-max">Cupo máximo</label>
+            <input
+              id="tournament-max"
+              name="maxParticipants"
+              type="number"
+              min="2"
+              max="128"
+              value="16"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="tournament-start-date">Fecha de inicio</label>
+            <input id="tournament-start-date" name="startDate" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="tournament-status">Estado</label>
+            <select id="tournament-status" name="status">
+              <option value="draft">Borrador</option>
+              <option value="registration">Inscripciones</option>
+              <option value="in_progress">En curso</option>
+              <option value="finished">Finalizado</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Crear torneo</button>
           </div>
           <p id="form-error" class="error" role="alert"></p>
         </form>
       </section>
 
-      <section aria-labelledby="list-title">
-        <h2 id="list-title">Tareas <span id="task-count" class="count"></span></h2>
-        <ul id="task-list" class="task-list"></ul>
-        <p id="empty-state" class="muted" hidden>Todavía no hay tareas.</p>
+      <section class="panel" aria-labelledby="list-title">
+        <div class="toolbar">
+          <h2 id="list-title">Torneos <span id="tournament-count" class="count"></span></h2>
+          <div class="filters">
+            <label for="filter-search" class="sr-only">Buscar torneo</label>
+            <input
+              id="filter-search"
+              type="search"
+              placeholder="Buscar por nombre o disciplina..."
+            />
+            <label for="filter-status" class="sr-only">Filtrar por estado</label>
+            <select id="filter-status">
+              <option value="">Todos los estados</option>
+              <option value="draft">Borrador</option>
+              <option value="registration">Inscripciones</option>
+              <option value="in_progress">En curso</option>
+              <option value="finished">Finalizado</option>
+            </select>
+          </div>
+        </div>
+
+        <ul id="tournament-list" class="tournament-grid"></ul>
+        <p id="empty-state" class="muted" hidden>Todavía no hay torneos registrados.</p>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Lenguaje de Programación · 2026</p>
+      <div class="container">
+        <p>Torneos Win · Lenguaje de Programación · 2026</p>
+      </div>
     </footer>
 
     <script type="module" src="./main.ts"></script>
