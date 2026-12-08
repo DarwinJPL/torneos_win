@@ -80,66 +80,74 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
+Diagrama entidad-relación (5 tablas con relación muchos a muchos `TORNEO ↔ PARTICIPANTE` mediante `INSCRIPCION`) y tablas PostgreSQL con tipos, claves primarias/foráneas y restricciones (`NOT NULL`, `UNIQUE`, `CHECK`).
 
 ```mermaid
 erDiagram
-  TORNEO ||--o{ PARTICIPANTE : inscribe
+  TORNEO ||--o{ INSCRIPCION : registra
+  PARTICIPANTE ||--o{ INSCRIPCION : participa_en
   TORNEO ||--o{ PARTIDO : contiene
   TORNEO ||--o{ POSICION : clasifica
   PARTICIPANTE ||--o{ PARTIDO : juega_local
   PARTICIPANTE ||--o{ PARTIDO : juega_visitante
   PARTICIPANTE ||--o{ PARTIDO : gana
-  PARTICIPANTE ||--|| POSICION : tiene
+  PARTICIPANTE ||--o{ POSICION : acumula
   PARTIDO }o--o| PARTIDO : avanza_a
 
   TORNEO {
     int id PK
-    text nombre
-    text disciplina
-    text formato
-    text estado
-    int max_participantes
-    date fecha_inicio
-    timestamptz creado_en
+    text name
+    text discipline
+    text format
+    text status
+    int max_participants
+    date start_date
+    timestamptz created_at
   }
 
   PARTICIPANTE {
     int id PK
-    int torneo_id FK
-    text nombre
+    text name
+    text discipline
+    timestamptz created_at
+  }
+
+  INSCRIPCION {
+    int id PK
+    int tournament_id FK
+    int participant_id FK
     int seed
-    text estado
-    timestamptz creado_en
+    text status
+    timestamptz registered_at
   }
 
   PARTIDO {
     int id PK
-    int torneo_id FK
-    int ronda
-    int orden_llave
-    int local_id FK
-    int visitante_id FK
-    int marcador_local
-    int marcador_visitante
-    int ganador_id FK
-    int siguiente_partido_id FK
-    text estado
-    timestamptz actualizado_en
+    int tournament_id FK
+    int round
+    int bracket_order
+    int home_participant_id FK
+    int away_participant_id FK
+    int home_score
+    int away_score
+    int winner_id FK
+    int next_match_id FK
+    text status
+    timestamptz updated_at
   }
 
   POSICION {
     int id PK
-    int torneo_id FK
-    int participante_id FK
-    int pj
-    int pg
-    int pe
-    int pp
-    int gf
-    int gc
-    int dg
-    int puntos
+    int tournament_id FK
+    int participant_id FK
+    int played
+    int won
+    int drawn
+    int lost
+    int goals_for
+    int goals_against
+    int goal_diff
+    int points
   }
 ```
 

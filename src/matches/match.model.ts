@@ -1,16 +1,29 @@
-export type MatchStatus = 'pendiente' | 'en_juego' | 'finalizado';
+// Modelo de la funcionalidad "matches" (partidos y carga de marcadores).
+import { z } from 'zod';
 
-export interface Match {
+export const MATCH_STATUSES = ['pending', 'live', 'finished'] as const;
+export const MatchStatusSchema = z.enum(MATCH_STATUSES);
+export type MatchStatus = z.infer<typeof MatchStatusSchema>;
+
+export const MatchScoreInput = z.object({
+  homeScore: z.coerce.number().int().min(0, 'El marcador local no puede ser negativo'),
+  awayScore: z.coerce.number().int().min(0, 'El marcador visitante no puede ser negativo'),
+  status: MatchStatusSchema.default('finished'),
+});
+
+export type MatchScoreInput = z.infer<typeof MatchScoreInput>;
+
+export type Match = {
   id: number;
-  torneo_id: number;
-  ronda: number;
-  orden_llave: number;
-  local_id: number | null;
-  visitante_id: number | null;
-  marcador_local: number;
-  marcador_visitante: number;
-  ganador_id: number | null;
-  siguiente_partido_id: number | null;
-  estado: MatchStatus;
-  actualizado_en: string;
-}
+  tournamentId: number;
+  round: number;
+  bracketOrder: number;
+  homeParticipantId: number | null;
+  awayParticipantId: number | null;
+  homeScore: number;
+  awayScore: number;
+  winnerId: number | null;
+  nextMatchId: number | null;
+  status: MatchStatus;
+  updatedAt: string;
+};
