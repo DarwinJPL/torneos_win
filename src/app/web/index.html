@@ -96,6 +96,24 @@
         <div class="toolbar">
           <h2 id="list-title">Torneos <span id="tournament-count" class="count"></span></h2>
           <div class="filters">
+            <button
+              id="btn-undo"
+              type="button"
+              class="btn-secondary"
+              disabled
+              title="Deshacer último cambio de estado (Ctrl+Z)"
+            >
+              ↶ Deshacer
+            </button>
+            <button
+              id="btn-redo"
+              type="button"
+              class="btn-secondary"
+              disabled
+              title="Rehacer cambio de estado (Ctrl+Y)"
+            >
+              ↷ Rehacer
+            </button>
             <label for="filter-search" class="sr-only">Buscar torneo</label>
             <input
               id="filter-search"
@@ -113,6 +131,7 @@
           </div>
         </div>
 
+        <p id="history-status" class="history-status" role="status" aria-live="polite"></p>
         <ul id="tournament-list" class="tournament-grid"></ul>
         <p id="empty-state" class="muted" hidden>Todavía no hay torneos registrados.</p>
       </section>
