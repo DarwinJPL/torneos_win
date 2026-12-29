@@ -1,7 +1,7 @@
 // Prueba de extremo a extremo (E2E) de Torneos Win con Playwright.
 import { expect, test } from '@playwright/test';
 
-test('una persona crea un torneo, cambia su estado y lo elimina', async ({ page }) => {
+test('una persona crea un torneo, cambia su estado, usa Ctrl+Z y Ctrl+Y, y lo elimina', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('TORNEOS');
 
@@ -15,6 +15,13 @@ test('una persona crea un torneo, cambia su estado y lo elimina', async ({ page 
 
   const card = page.locator('li.tournament-card', { hasText: name });
   await card.getByRole('button', { name: /Pasar a/ }).click();
+  await expect(card.locator('.badge')).toHaveText('Inscripciones');
+
+  // H3.2: Deshacer con Ctrl+Z y rehacer con Ctrl+Y
+  await page.keyboard.press('Control+z');
+  await expect(card.locator('.badge')).toHaveText('Borrador');
+
+  await page.keyboard.press('Control+y');
   await expect(card.locator('.badge')).toHaveText('Inscripciones');
 
   await card.getByRole('button', { name: `Eliminar ${name}` }).click();

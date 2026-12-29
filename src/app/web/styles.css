@@ -147,6 +147,18 @@ button {
   font-size: 0.82rem;
 }
 
+.btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.history-status {
+  margin: 0 0 12px;
+  min-height: 1.25em;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 button.link {
   background: none;
   color: var(--danger);

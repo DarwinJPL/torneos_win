@@ -1,6 +1,7 @@
 // Pantalla principal de la funcionalidad "tournaments": TypeScript + DOM sin framework.
 // Usa textContent (nunca innerHTML) para prevenir XSS (H11.3).
 import { tournamentApi } from './tournament.api.ts';
+import { TournamentHistory } from './tournament-history.ts';
 import type {
   Tournament,
   TournamentFormat,
@@ -45,6 +46,9 @@ export function startTournamentView(): void {
 
   const searchInput = byId<HTMLInputElement>('filter-search');
   const statusFilter = byId<HTMLSelectElement>('filter-status');
+  const undoButton = byId<HTMLButtonElement>('btn-undo');
+  const redoButton = byId<HTMLButtonElement>('btn-redo');
+  const historyStatus = byId<HTMLParagraphElement>('history-status');
   const list = byId<HTMLUListElement>('tournament-list');
   const count = byId<HTMLSpanElement>('tournament-count');
   const emptyState = byId<HTMLParagraphElement>('empty-state');
@@ -54,6 +58,16 @@ export function startTournamentView(): void {
   }
 
   let tournaments: Tournament[] = [];
+  const history = new TournamentHistory();
+  let isApplyingHistory = false;
+
+  function updateHistoryControls(message?: string): void {
+    undoButton.disabled = !history.canUndo || isApplyingHistory;
+    redoButton.disabled = !history.canRedo || isApplyingHistory;
+    if (message !== undefined) {
+      historyStatus.textContent = message;
+    }
+  }
 
   function render(): void {
     list.replaceChildren(
@@ -118,20 +132,95 @@ export function startTournamentView(): void {
     render();
   }
 
+  async function applyStatusChange(
+    tournament: Tournament,
+    status: TournamentStatus,
+    recordInHistory: boolean,
+  ): Promise<Tournament> {
+    const updated = await tournamentApi.update(tournament.id, {
+      name: tournament.name,
+      discipline: tournament.discipline,
+      format: tournament.format,
+      maxParticipants: tournament.maxParticipants,
+      startDate: tournament.startDate,
+      status,
+    });
+    if (recordInHistory) {
+      history.record({
+        tournamentId: tournament.id,
+        name: tournament.name,
+        previousStatus: tournament.status,
+        nextStatus: status,
+      });
+    }
+    tournaments = tournaments.map((t) => (t.id === updated.id ? updated : t));
+    render();
+    return updated;
+  }
+
   async function updateStatus(tournament: Tournament, status: TournamentStatus): Promise<void> {
     try {
-      const updated = await tournamentApi.update(tournament.id, {
-        name: tournament.name,
-        discipline: tournament.discipline,
-        format: tournament.format,
-        maxParticipants: tournament.maxParticipants,
-        startDate: tournament.startDate,
-        status,
-      });
-      tournaments = tournaments.map((t) => (t.id === updated.id ? updated : t));
-      render();
+      await applyStatusChange(tournament, status, true);
+      updateHistoryControls(
+        `Estado de "${tournament.name}" cambiado a ${STATUS_LABELS[status]} (Ctrl+Z para deshacer).`,
+      );
     } catch (error) {
       formError.textContent = error instanceof Error ? error.message : 'No se pudo actualizar el estado';
+    }
+  }
+
+  async function undoLastAction(): Promise<void> {
+    if (isApplyingHistory || !history.canUndo) return;
+    const action = history.undo();
+    if (!action) return;
+
+    const current = tournaments.find((t) => t.id === action.tournamentId);
+    if (!current) {
+      updateHistoryControls('El torneo ya no está en pantalla para deshacer.');
+      return;
+    }
+
+    isApplyingHistory = true;
+    updateHistoryControls();
+    try {
+      await applyStatusChange(current, action.previousStatus, false);
+      updateHistoryControls(
+        `Deshecho: "${action.name}" volvió a ${STATUS_LABELS[action.previousStatus]}.`,
+      );
+    } catch (error) {
+      // Si la API falla, restauramos la acción en la pila de deshacer.
+      history.redo();
+      formError.textContent = error instanceof Error ? error.message : 'No se pudo deshacer el cambio';
+    } finally {
+      isApplyingHistory = false;
+      updateHistoryControls();
+    }
+  }
+
+  async function redoLastAction(): Promise<void> {
+    if (isApplyingHistory || !history.canRedo) return;
+    const action = history.redo();
+    if (!action) return;
+
+    const current = tournaments.find((t) => t.id === action.tournamentId);
+    if (!current) {
+      updateHistoryControls('El torneo ya no está en pantalla para rehacer.');
+      return;
+    }
+
+    isApplyingHistory = true;
+    updateHistoryControls();
+    try {
+      await applyStatusChange(current, action.nextStatus, false);
+      updateHistoryControls(
+        `Rehecho: "${action.name}" pasó a ${STATUS_LABELS[action.nextStatus]}.`,
+      );
+    } catch (error) {
+      history.undo();
+      formError.textContent = error instanceof Error ? error.message : 'No se pudo rehacer el cambio';
+    } finally {
+      isApplyingHistory = false;
+      updateHistoryControls();
     }
   }
 
@@ -144,6 +233,33 @@ export function startTournamentView(): void {
       formError.textContent = error instanceof Error ? error.message : 'No se pudo eliminar el torneo';
     }
   }
+
+  undoButton.addEventListener('click', () => {
+    void undoLastAction();
+  });
+
+  redoButton.addEventListener('click', () => {
+    void redoLastAction();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const target = event.target as HTMLElement | null;
+    const isTyping =
+      target !== null &&
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
+    if (isTyping) return;
+
+    if ((event.ctrlKey || event.metaKey) && !event.altKey) {
+      const key = event.key.toLowerCase();
+      if (key === 'z' && !event.shiftKey) {
+        event.preventDefault();
+        void undoLastAction();
+      } else if (key === 'y' || (key === 'z' && event.shiftKey)) {
+        event.preventDefault();
+        void redoLastAction();
+      }
+    }
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
