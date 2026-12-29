@@ -5,24 +5,83 @@
 // Pista: guarda referencias a `head` (primero) y `tail` (último) y un contador.
 // Completa los métodos y activa las pruebas en tests/unit/structures.test.ts.
 
+type ListNode<T> = {
+  value: T;
+  next: ListNode<T> | null;
+  prev: ListNode<T> | null;
+};
+
 export class DoublyLinkedList<T> {
-  append(_value: T): void {
-    throw new Error('Pendiente: H3.1');
+  #head: ListNode<T> | null = null;
+  #tail: ListNode<T> | null = null;
+  #size = 0;
+  append(value: T): void {
+    const node: ListNode<T> = {
+      value,
+      prev: this.#tail,
+      next: null,
+    }
+    if (this.#tail === null) {
+      this.#head = node
+      this.#tail = node
+    } else {
+      this.#tail.next = node
+      this.#tail = node
+    }
+      
+  this.#size++;
+    
   }
 
-  prepend(_value: T): void {
-    throw new Error('Pendiente: H3.1');
+  prepend(value: T): void {
+    const node: ListNode<T> = {
+      value,
+      prev: null,
+      next: this.#head,
+    }
+    if (this.#head === null) {
+      this.#head = node
+      this.#tail = node
+    } else {
+      this.#head.prev = node
+      this.#head = node
+    }
+    this.#size++;
   }
 
-  removeAt(_index: number): T | undefined {
-    throw new Error('Pendiente: H3.1');
+  removeAt(index: number): T | undefined {
+    if (index < 0 || index >= this.#size) return undefined;
+    let current = this.#head; 
+    for (let i = 0; i < index; i++) {
+      if (current === null) return undefined;
+      current = current.next;
+    }
+    if (current === null) return undefined;
+    if (current.prev !== null) {
+      current.prev.next = current.next;
+    } else {
+      this.#head = current.next
+    }
+    if (current.next !== null) {
+      current.next.prev = current.prev;
+    } else {
+      this.#tail = current.prev
+    }
+    this.#size--; 
+    return current.value;
   }
 
   get size(): number {
-    throw new Error('Pendiente: H3.1');
+    return this.#size;
   }
 
   toArray(): T[] {
-    throw new Error('Pendiente: H3.1');
+    const result: T[] = [];
+    let current = this.#head;
+    while (current !== null) {
+      result.push (current.value)
+      current = current.next
+    }
+    return result;
   }
 }
